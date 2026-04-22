@@ -1,118 +1,58 @@
-# Homework 2 – Problem 1 README (for TA)
+# Homework 2 — Problem 1
 
-## Problem
-This submission is for **Homework 2, Problem 1: 01 Knapsack — QUBO and Quantum Annealing**.
+This folder contains my solution for **Homework 2, Problem 1**.
 
-The code solves the knapsack instance specified in the homework, including:
-- classical verification of the optimal solution,
-- QUBO construction,
-- ExactSolver verification,
-- penalty-coefficient experiments,
-- Simulated Annealing experiments with different `num_reads`, and
-- a comparison of solution quality and runtime.
+## What this problem is about
+Problem 1 is a **0/1 Knapsack** problem formulated as a **QUBO (Quadratic Unconstrained Binary Optimization)** problem and then solved with both classical and QUBO-based methods.
 
-## Files
-Please see the submitted code files for Problem 1.
+The main goals are:
+- solve the original knapsack problem with a classical method,
+- derive the QUBO formulation,
+- verify the result using an exact QUBO solver,
+- test simulated annealing with different numbers of reads,
+- compare the methods in terms of solution quality, feasibility, and runtime.
 
-If the main entry file is named differently, please run that file instead of the example below.
-
-### Typical entry point
-```bash
-python3 problem1_main.py --seed 10010022
-```
-
-If my submission includes multiple scripts, the intended Problem 1 entry script should be the one labeled **Problem 1** or with a similar name such as:
-- `problem1_main.py`
-- `hw2_problem1.py`
-- `problem1_knapsack.py`
-
-## Environment
-Recommended environment:
-- Python 3.10+
-- `numpy`
-- `dimod`
-- `neal`
-
-Install required packages with:
-```bash
-pip install numpy dimod dwave-neal
-```
-
-If `dwave-neal` is unavailable in your environment, this alternative may also work:
-```bash
-pip install neal dimod numpy
-```
+## What is included
+The code for this problem should:
+- build the knapsack instance from the homework data,
+- compute the classical optimal solution,
+- construct the QUBO,
+- test several penalty coefficients,
+- solve the QUBO with an exact solver,
+- run simulated annealing with multiple `num_reads` settings,
+- report the best value, total weight, feasibility, and timing.
 
 ## How to run
-### Basic run
+Please run the main script for Problem 1.
+
+Example:
 ```bash
 python3 problem1_main.py --seed 10010022
 ```
 
-### If the program supports optional arguments
-Typical optional arguments may include:
+If your local filename is different, please replace `problem1_main.py` with the actual script name.
+
+## Required packages
+Depending on the implementation, the following packages may be needed:
+
 ```bash
-python3 problem1_main.py \
-  --seed 10010022 \
-  --lambda_values 4 5 10 \
-  --num_reads_list 10 100 1000 10000
+pip install numpy dimod neal dwave-ocean-sdk
 ```
 
-If the filenames or CLI arguments differ slightly in the submitted version, please use the corresponding Problem 1 script and equivalent arguments.
-
-## What the program does
-The program is intended to produce the items requested in the homework:
-
-1. **Classical solution**
-   - solves the knapsack problem by a classical method,
-   - reports the optimal item combination,
-   - reports total weight and total value.
-
-2. **QUBO derivation / verification**
-   - constructs the QUBO,
-   - handles the knapsack inequality constraint,
-   - verifies the QUBO result using `dimod.ExactSolver`.
-
-3. **Penalty-coefficient study**
-   - tests at least three values of the penalty coefficient `lambda`,
-   - reports whether each solution is feasible,
-   - reports whether each solution is optimal.
-
-4. **Simulated annealing study**
-   - runs `neal.SimulatedAnnealingSampler`,
-   - tests multiple `num_reads` values,
-   - reports the success probability of recovering the optimal bitstring.
-
-5. **Comparison output**
-   - compares classical, exact QUBO, and simulated annealing results,
-   - includes best value found, total weight, feasibility, and runtime.
+If some packages are already installed in your environment, you do not need to install them again.
 
 ## Expected output
-The exact formatting may vary, but the output should include most or all of the following:
-- optimal selected items,
-- total weight,
-- total value,
-- QUBO / Q-matrix related information,
-- ExactSolver result,
-- penalty test results for multiple `lambda` values,
-- simulated annealing results for multiple `num_reads` values,
-- success probability,
-- comparison table or summary.
+A typical run should report information such as:
+- the classical optimal item selection,
+- total weight and total value,
+- QUBO verification result from the exact solver,
+- results for different penalty coefficients,
+- simulated annealing success probability for multiple `num_reads`,
+- a final comparison table.
 
-Some versions may also generate CSV or text files for the report.
+## Reproducibility
+The homework requires using the **student ID number as the random seed**. In this submission, the seed is set accordingly in the command line example.
 
-## Seed / reproducibility
-The homework requires using the student ID numerical part as the random seed. This submission uses:
-
-```text
-seed = 10010022
-```
-
-This is used to keep the results reproducible.
-
-## Notes for grading
-- The code is written for **Homework 2 Problem 1 only**.
-- The main purpose is to reproduce the required results for the report.
-- If there is any filename mismatch, please use the submitted script that clearly corresponds to **Problem 1 / knapsack / QUBO**.
-
-Thank you for grading.
+## Notes
+- This README is written for general readers who want to quickly understand what the code does and how to run it.
+- The report PDF contains the derivation details, experiment discussion, and final result summary.
